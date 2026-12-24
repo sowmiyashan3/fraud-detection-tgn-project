@@ -137,14 +137,6 @@ Results on the **test period**, the latest 15% of the IEEE-CIS transactions. The
 
 ---
 
-## Limitations
-
-- Scores rank transactions by risk. They are not calibrated probabilities.
-- The client label is inferred from three columns, so it can be wrong for some transactions.
-- The explanations describe evidence around a transaction, not the exact reasoning of the model.
-- The system works on historical files. It is not a real-time service.
-
----
 
 ## Tech Stack
 
