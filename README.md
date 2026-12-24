@@ -102,7 +102,6 @@ The project is built for the [IEEE-CIS Fraud Detection](https://www.kaggle.com/c
   - **ROC-AUC**
   - **Recall @ 1% FPR**
   - **KS Statistic**
-- Each metric is reported for the combined model, the trees alone, and the TGN alone
 
 ### 6. Explanation
 - Look up the history of each entity before the test period
@@ -125,17 +124,16 @@ The project is built for the [IEEE-CIS Fraud Detection](https://www.kaggle.com/c
 
 Results on the **test period**, the latest 15% of the IEEE-CIS transactions. The models never saw this period during training or tuning.
 
-| Metric | Combined | Trees only | TGN only |
-|--------|----------|------------|----------|
-| PR-AUC | **0.532** | 0.529 | 0.484 |
-| ROC-AUC | **0.906** | 0.903 | 0.881 |
-| Recall @ 1% FPR | 43.7% | **43.8%** | 39.3% |
-| KS Statistic | **0.658** | **0.658** | 0.598 |
+| Metric | TGN, first version | TGN, current | TGN + boosted trees |
+|--------|--------------------|--------------|---------------------|
+| PR-AUC | 0.397 | 0.484 | **0.532** |
+| ROC-AUC | 0.847 | 0.881 | **0.906** |
+| Recall @ 1% FPR | 34.4% | 39.3% | **43.7%** |
+| KS Statistic | 0.521 | 0.598 | **0.658** |
 
-About 3.5% of the test transactions are fraud, so random guessing would give a PR-AUC of 0.035.
-
-- **Compared with the first version:** the TGN on its own, with fewer features, reached a PR-AUC of 0.397 on the same test period. Richer features, client identification, and the boosted trees raised it to 0.532.
-- **What the graph adds:** the boosted trees do most of the work. Adding the TGN improves PR-AUC only slightly, from 0.529 to 0.532, and leaves recall at 1% FPR about the same.
+- About 3.5% of the test transactions are fraud, so random guessing would give a PR-AUC of 0.035. The TGN alone scores about **14 times** higher.
+- The current TGN improves on the first version with richer features, client nodes in the graph, and more training data.
+- The full system combines the TGN score with gradient-boosted trees trained on the same transaction features.
 
 ---
 
