@@ -1,134 +1,109 @@
-import torch
-import torch.optim as optim
+"""Command line for the fraud detection project. Run `python main.py --help`."""
+import argparse
+from pathlib import Path
 
-from src.config import *
-from src.data_loader import load_transaction_data, load_identity_data, merge_data
-from src.feature_engineering import engineer_features
-from src.graph_builder import build_graph
-from src.model import memory, classifier, prepare_tgn_data
-from src.train import train_epoch, eval_epoch
-from src.tgn_inference import run_tgn_inference
-from src.neo4j_graph import FraudGraphStore
-from src.pinecone_index import setup_pinecone_index
-from src.rag_llamaindex import FraudRAGLlamaIndex
-from src.rag_langchain import FraudRAGLangChain
-
-print("Loading and preprocessing data...")
-
-transaction_df = load_transaction_data()
-identity_df = load_identity_data()
-
-df = merge_data(transaction_df, identity_df)
-df, scaler = engineer_features(df)
-
-edges_df = build_graph(df)
-edges_df = edges_df.sort_values("timestamp")
-
-print("Building node mappings...")
-
-all_nodes = set(edges_df['src']).union(edges_df['dst'])
-node2id = {node: idx for idx, node in enumerate(sorted(all_nodes))}
-
-print("Creating temporal train/validation split...")
-
-split_time = edges_df["timestamp"].quantile(0.8)
-
-train_df = edges_df[edges_df["timestamp"] <= split_time]
-val_df   = edges_df[edges_df["timestamp"] > split_time]
-
-train_src, train_dst, train_t, train_m, train_y = prepare_tgn_data(train_df, node2id)
-val_src, val_dst, val_t, val_m, val_y = prepare_tgn_data(val_df, node2id)
-
-print("Training TGN model...")
-
-device = "cuda" if torch.cuda.is_available() else "cpu"
-memory = memory.to(device)
-classifier = classifier.to(device)
-
-optimizer = optim.Adam(
-    classifier.parameters(),
-    lr=1e-3,
-    weight_decay=1e-5
+from src.config import (
+    OUTPUT_DIR, RAW_DATA_DIR, SAMPLE_DATA_DIR, DataConfig, ModelConfig, TrainConfig,
 )
 
 
-NUM_EPOCHS = 10
-best_val_auc = 0.0
+def sample_data(args) -> None:
+    from src.data.sample import generate_sample_data
 
-for epoch in range(1, NUM_EPOCHS + 1):
-    train_loss, train_auc, train_ap = train_epoch(
-        train_src, train_dst, train_t, train_m, train_y,
-        memory, classifier, optimizer,
-        batch_size=512,
-        device=device,
-    )
+    print(f"Wrote synthetic sample data to {generate_sample_data(SAMPLE_DATA_DIR)}")
 
-    val_auc, val_ap = eval_epoch(
-        val_src, val_dst, val_t, val_m, val_y,
-        memory, classifier,
-        batch_size=512,
-        device=device
-    )
 
-    print(
-        f"Epoch {epoch:02d} | "
-        f"Train Loss: {train_loss:.4f} | "
-        f"Train AUC: {train_auc:.4f} | "
-        f"Val AUC: {val_auc:.4f}"
-    )
+def train(args) -> None:
+    from src.data.pipeline import prepare_dataset
+    from src.training.trainer import train as run_training
 
-    if val_auc > best_val_auc:
-        best_val_auc = val_auc
-        torch.save(memory.state_dict(), "best_memory.pt")
-        torch.save(classifier.state_dict(), "best_classifier.pt")
+    data_cfg = DataConfig(data_dir=str(Path(args.data_dir).resolve()),
+                          sample_frac=args.sample_frac, max_rows=args.max_rows)
+    train_cfg = TrainConfig(epochs=args.epochs, batch_size=args.batch_size, lr=args.lr)
+    run_training(prepare_dataset(data_cfg), data_cfg, ModelConfig(), train_cfg, args.output_dir,
+                 trees_only=args.trees_only)
 
-print("Running TGN inference...")
 
-memory.load_state_dict(torch.load("best_memory.pt"))
-classifier.load_state_dict(torch.load("best_classifier.pt"))
+def evaluate(args) -> None:
+    from src.training.trainer import evaluate as run_evaluation, load_trained_dataset
 
-memory.eval()
-classifier.eval()
+    run_evaluation(load_trained_dataset(args.output_dir)[0], args.output_dir)
 
-test_df_labeled = run_tgn_inference(
-    memory,
-    classifier,
-    edges_df,
-    prepare_tgn_data,
-    node2id
-)
 
-print("Storing results in Neo4j...")
+def export_graph(args) -> None:
+    from src.graph.neo4j_store import FraudGraphStore
+    from src.training.trainer import load_predictions, load_trained_dataset
 
-neo4j_store = FraudGraphStore(
-    NEO4J_URI,
-    NEO4J_USER,
-    NEO4J_PASSWORD
-)
+    with FraudGraphStore.from_settings() as store:
+        data, _ = load_trained_dataset(args.output_dir)
+        count = store.save(data, load_predictions(args.output_dir))
+    print(f"Saved {count:,} edges to Neo4j")
 
-if neo4j_store.driver:
-    neo4j_store.create_constraints()
-    neo4j_store.load_transaction_graph(
-        test_df_labeled,
-        test_df_labeled["fraud_score"].tolist()
-    )
 
-print("Initializing Graph-RAG pipeline...")
+def explain(args) -> None:
+    from src.explain.report import build_reports
+    from src.training.trainer import load_predictions, load_trained_dataset
 
-index, embedding_model = setup_pinecone_index()
+    data, cfg = load_trained_dataset(args.output_dir)
+    rag = store = None
+    if args.rag != "none":
+        if args.rag == "langchain":
+            from src.explain.rag_langchain import LangChainRAG as RAG
+        else:
+            from src.explain.rag_llamaindex import LlamaIndexRAG as RAG
+        # One namespace per dataset, so sample cases never mix with real ones.
+        rag = RAG.from_settings(data, namespace=Path(cfg.data_dir).name)
+    if args.neo4j:
+        from src.graph.neo4j_store import FraudGraphStore
+        store = FraudGraphStore.from_settings()
 
-llama_rag = FraudRAGLlamaIndex(index)
-langchain_rag = FraudRAGLangChain(index)
+    report = build_reports(data, load_predictions(args.output_dir), args.top, rag, store)
+    if store is not None:
+        store.driver.close()
+    path = Path(args.output_dir) / "report.md"
+    path.write_text(report, encoding="utf-8")
+    print(f"\n{report}\nSaved to {path}")
 
-print("Generating explanations for high-risk transactions...\n")
 
-high_risk_transactions = test_df_labeled.nlargest(3, "fraud_score")
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Temporal graph-based fraud detection")
+    commands = parser.add_subparsers(dest="command", required=True)
 
-for _, row in high_risk_transactions.iterrows():
-    report = langchain_rag.comprehensive_report(
-        row["src"],
-        neo4j_store,
-        row["fraud_score"]
-    )
-    print(report)
-    print("=" * 80)
+    def command(name, handler, help_text):
+        sub = commands.add_parser(name, help=help_text)
+        sub.set_defaults(handler=handler)
+        return sub
+
+    command("sample-data", sample_data, "generate a small synthetic dataset")
+
+    p = command("train", train, "train the model and evaluate it on the test period")
+    p.add_argument("--data-dir", default=str(RAW_DATA_DIR))
+    p.add_argument("--epochs", type=int, default=TrainConfig.epochs)
+    p.add_argument("--batch-size", type=int, default=TrainConfig.batch_size)
+    p.add_argument("--lr", type=float, default=TrainConfig.lr)
+    p.add_argument("--sample-frac", type=float, default=DataConfig.sample_frac,
+                   help="share of non-fraud training rows to keep")
+    p.add_argument("--trees-only", action="store_true",
+                   help="skip the graph model, which is slower and needs more memory")
+    p.add_argument("--max-rows", type=int, help="use only the earliest N transactions")
+
+    p_eval = command("evaluate", evaluate, "evaluate the saved model again")
+    p_graph = command("export-graph", export_graph, "store scored transactions in Neo4j")
+    p_explain = command("explain", explain, "write a report on the riskiest transactions")
+    p_explain.add_argument("--top", type=int, default=3)
+    p_explain.add_argument("--rag", choices=["none", "langchain", "llamaindex"], default="none",
+                           help="add a Gemini analysis with similar cases from Pinecone")
+    p_explain.add_argument("--neo4j", action="store_true",
+                           help="add linked transactions from Neo4j (run export-graph first)")
+    for sub in (p, p_eval, p_graph, p_explain):
+        sub.add_argument("--output-dir", default=str(OUTPUT_DIR))
+    return parser.parse_args(argv)
+
+
+def main(argv=None) -> None:
+    args = parse_args(argv)
+    args.handler(args)
+
+
+if __name__ == "__main__":
+    main()

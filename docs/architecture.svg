@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1375" width="1600" height="1375" font-family="Inter, Helvetica, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b2840"/></marker></defs><rect width="1600" height="1375" fill="#fff9f1"/>
+<text x="40" y="66" font-size="38" font-weight="800" fill="#2b2840" text-anchor="start">Fraud detection architecture</text>
+<text x="40" y="102" font-size="19" font-weight="400" fill="#6b6785" text-anchor="start">Temporal Graph Network on IEEE-CIS card transactions</text>
+<rect x="40" y="165" width="260" height="85" rx="14" fill="#f1eff5" stroke="#9a96ae" stroke-width="2"/>
+<text x="170.0" y="202.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">IEEE-CIS data</text>
+<text x="170.0" y="227.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">transaction and identity CSVs</text>
+<rect x="40" y="300" width="260" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="170.0" y="337.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Load and merge</text>
+<text x="170.0" y="362.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">sorted by time</text>
+<rect x="40" y="435" width="260" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="170.0" y="472.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Feature engineering</text>
+<text x="170.0" y="497.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">past activity, past data only</text>
+<rect x="40" y="570" width="260" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="170.0" y="607.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Split by time</text>
+<text x="170.0" y="632.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">train 70%, val 15%, test 15%</text>
+<path d="M170 250V296" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="182" y="281" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">read</text>
+<path d="M170 385V431" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="182" y="416" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">all transactions</text>
+<path d="M170 520V566" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="182" y="551" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">features</text>
+<rect x="380" y="130" width="750" height="625" rx="20" fill="#fffdf9" stroke="#8a7bcf" stroke-width="2.5"/>
+<text x="400" y="160" font-size="17" font-weight="700" fill="#8a7bcf" text-anchor="start">Temporal graph network · batches in time order</text>
+<rect x="400" y="175" width="710" height="170" rx="16" fill="#ffeadd" stroke="#e2955c" stroke-width="1.5"/>
+<text x="420" y="204" font-size="17" font-weight="700" fill="#b0622a" text-anchor="start">Temporal graph</text>
+<rect x="414" y="217" width="106" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="467.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Client</text>
+<text x="467.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">card holder</text>
+<rect x="527" y="217" width="106" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="580.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Card</text>
+<text x="580.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">card1</text>
+<rect x="640" y="217" width="124" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="702.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Transaction</text>
+<text x="702.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">features</text>
+<rect x="771" y="217" width="106" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="824.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Address</text>
+<text x="824.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">addr1</text>
+<rect x="884" y="217" width="106" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="937.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Email</text>
+<text x="937.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">domain</text>
+<rect x="997" y="217" width="106" height="75" rx="14" fill="#ffeadd" stroke="#e2955c" stroke-width="2"/>
+<text x="1050.0" y="249.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Device</text>
+<text x="1050.0" y="274.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">info, type</text>
+<text x="755" y="326" font-size="15" font-weight="400" fill="#6b6785" text-anchor="middle">Links: transaction to client, card, address · card to email, device · email to address</text>
+<rect x="400" y="365" width="710" height="370" rx="16" fill="#e2f6ea" stroke="#55ab82" stroke-width="1.5"/>
+<text x="420" y="394" font-size="17" font-weight="700" fill="#37805c" text-anchor="start">TGN model</text>
+<rect x="420" y="410" width="670" height="180" rx="14" fill="#ffffff" stroke="#55ab82" stroke-width="2"/>
+<text x="440" y="440" font-size="18" font-weight="700" fill="#2b2840" text-anchor="start">Step 1 · Score the batch</text>
+<rect x="436" y="465" width="196" height="85" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="534.0" y="502.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Node memory</text>
+<text x="534.0" y="527.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">GRU state per node</text>
+<rect x="657" y="465" width="196" height="85" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="755.0" y="502.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Neighbor attention</text>
+<text x="755.0" y="527.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">10 latest interactions</text>
+<rect x="878" y="465" width="196" height="85" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="976.0" y="502.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Attention classifier</text>
+<text x="976.0" y="527.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">fraud score</text>
+<path d="M755 345V461" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="767" y="394" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">interactions</text>
+<path d="M980 345V461" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="992" y="394" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">features</text>
+<path d="M632 507H653" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M853 507H874" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<rect x="420" y="630" width="420" height="80" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="630.0" y="665.0" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Step 2 · Update the memory</text>
+<text x="630.0" y="690.0" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">writes the batch only after it is scored</text>
+<path d="M980 550V670H844" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="992" y="625" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">scored</text>
+<path d="M530 630V554" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M300 612H340V260H396" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1190" y="175" width="370" height="400" rx="16" fill="#eee9ff" stroke="#8a7bcf" stroke-width="1.5"/>
+<text x="1210" y="204" font-size="17" font-weight="700" fill="#6a58b8" text-anchor="start">Training</text>
+<rect x="1210" y="220" width="300" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="1360.0" y="257.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">TGN training</text>
+<text x="1360.0" y="282.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">focal loss, early stopping</text>
+<rect x="1210" y="338" width="300" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="1360.0" y="375.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Boosted trees</text>
+<text x="1360.0" y="400.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">same features, no graph</text>
+<rect x="1210" y="456" width="300" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="1360.0" y="493.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Combined score</text>
+<text x="1360.0" y="518.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">weighted on validation data</text>
+<path d="M1510 262H1536V498H1514" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1360 423V452" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1074 507H1160V262H1206" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="1160" y="245" font-size="15" font-weight="600" fill="#6b6785" text-anchor="middle">scores</text>
+<rect x="1190" y="640" width="370" height="85" rx="14" fill="#fff6d6" stroke="#c9aa35" stroke-width="2"/>
+<text x="1375.0" y="677.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">model.pt, trees.joblib</text>
+<text x="1375.0" y="702.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">both trained models</text>
+<path d="M1375 541V636" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="1387" y="612" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">save</text>
+<text x="40" y="703" font-size="17" font-weight="700" fill="#6b6785" text-anchor="start">Key</text>
+<path d="M40 727H96" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="110" y="732" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="start">data flow</text>
+<path d="M200 727H256" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="270" y="732" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="start">optional</text>
+<rect x="40" y="805" width="1520" height="165" rx="16" fill="#ffe6ec" stroke="#d67f97" stroke-width="1.5"/>
+<text x="60" y="834" font-size="17" font-weight="700" fill="#b85472" text-anchor="start">Evaluation</text>
+<path d="M1375 725V778H210V856" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="222" y="832" font-size="15" font-weight="600" fill="#6b6785" text-anchor="start">trained models</text>
+<rect x="60" y="860" width="300" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="210.0" y="897.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Memory replay</text>
+<text x="210.0" y="922.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">train and validation history</text>
+<rect x="430" y="860" width="300" height="85" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="580.0" y="897.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Score the test period</text>
+<text x="580.0" y="922.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">TGN and trees, combined</text>
+<rect x="800" y="860" width="380" height="85" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2"/>
+<text x="990.0" y="897.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Metrics</text>
+<text x="990.0" y="922.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">PR-AUC, ROC-AUC, recall at 1% FPR, KS</text>
+<rect x="1250" y="860" width="290" height="85" rx="14" fill="#fff6d6" stroke="#c9aa35" stroke-width="2"/>
+<text x="1395.0" y="897.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">metrics.json</text>
+<text x="1395.0" y="922.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">test and validation results</text>
+<path d="M360 902H426" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M730 902H796" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1180 902H1246" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="1005" width="1520" height="335" rx="16" fill="#ffffff" stroke="#9a96ae" stroke-width="1.5"/>
+<text x="60" y="1034" font-size="17" font-weight="700" fill="#6b6785" text-anchor="start">Explanation</text>
+<path d="M580 945V988H210V1146" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="1150" width="250" height="85" rx="14" fill="#fff6d6" stroke="#c9aa35" stroke-width="2"/>
+<text x="185.0" y="1187.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">predictions.csv</text>
+<text x="185.0" y="1212.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">a score per transaction</text>
+<rect x="400" y="1050" width="290" height="75" rx="14" fill="#f1eff5" stroke="#9a96ae" stroke-width="2"/>
+<text x="545.0" y="1082.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Entity history</text>
+<text x="545.0" y="1107.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">past fraud on each entity</text>
+<rect x="400" y="1150" width="290" height="75" rx="14" fill="#f1eff5" stroke="#9a96ae" stroke-width="2"/>
+<text x="545.0" y="1182.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Similar fraud cases</text>
+<text x="545.0" y="1207.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">nearest confirmed fraud</text>
+<rect x="400" y="1250" width="290" height="75" rx="14" fill="#eee9ff" stroke="#8a7bcf" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="545.0" y="1282.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Neo4j · optional</text>
+<text x="545.0" y="1307.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">linked transactions</text>
+<path d="M310 1187H396" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M355 1187V1087H396" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M355 1187V1287H396" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="770" y="1050" width="220" height="275" rx="14" fill="#e2f6ea" stroke="#55ab82" stroke-width="2"/>
+<text x="880.0" y="1182.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Report builder</text>
+<text x="880.0" y="1207.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">top-scoring transactions</text>
+<path d="M690 1087H766" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M690 1187H766" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<path d="M690 1287H766" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="1250" y="1050" width="290" height="75" rx="14" fill="#fff6d6" stroke="#c9aa35" stroke-width="2"/>
+<text x="1395.0" y="1082.5" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">report.md</text>
+<text x="1395.0" y="1107.5" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">evidence for each transaction</text>
+<path d="M990 1087H1246" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)"/>
+<text x="1118" y="1077" font-size="15" font-weight="600" fill="#6b6785" text-anchor="middle">writes</text>
+<rect x="1090" y="1215" width="210" height="110" rx="14" fill="#ffe6ec" stroke="#d67f97" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1195.0" y="1265.0" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Gemini · optional</text>
+<text x="1195.0" y="1290.0" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">written analysis</text>
+<rect x="1350" y="1215" width="190" height="110" rx="14" fill="#ffe6ec" stroke="#d67f97" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1445.0" y="1265.0" font-size="18" font-weight="700" fill="#2b2840" text-anchor="middle">Pinecone · optional</text>
+<text x="1445.0" y="1290.0" font-size="15.5" font-weight="400" fill="#6b6785" text-anchor="middle">past fraud cases</text>
+<path d="M990 1247H1086" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="1037" y="1237" font-size="15" font-weight="600" fill="#6b6785" text-anchor="middle">evidence</text>
+<path d="M1090 1300H994" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="1041" y="1290" font-size="15" font-weight="600" fill="#6b6785" text-anchor="middle">analysis</text>
+<path d="M1350 1270H1304" fill="none" stroke="#2b2840" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+</svg>

@@ -1,0 +1,13 @@
+# Optional: Neo4j storage and the Gemini + Pinecone explanations.
+-r requirements.txt
+neo4j>=5.20,<7
+pinecone==8.1.2
+sentence-transformers>=5.0
+langchain-core>=1.9,<2
+langchain-google-genai==4.4.4
+langchain-huggingface==1.3.0
+langchain-pinecone==0.3.0
+llama-index-core==0.14.26
+llama-index-llms-google-genai==0.12.1
+llama-index-embeddings-huggingface==0.9.0
+llama-index-vector-stores-pinecone==0.10.0
